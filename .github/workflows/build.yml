@@ -11,6 +11,8 @@ jobs:
           F=$(find . -name settings.gradle.kts -not -path './.git/*' | head -n1)
           echo "Encontrado: $F"
           echo "PROJECT_DIR=$(dirname "$F")" >> "$GITHUB_ENV"
+      - name: Corregir configuración de accesibilidad
+        run: sed -i '/accessibilityEventTypes/d' "$PROJECT_DIR/app/src/main/res/xml/accessibility_config.xml"
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Aceptar licencias Android
